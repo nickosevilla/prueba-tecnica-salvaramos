@@ -1,0 +1,47 @@
+### Variables (ajusta BASE si usas otro puerto)
+@base = http://localhost:3000
+
+### GET /assignees - Listar assignees (para el select del frontend)
+GET {{base}}/assignees
+
+### GET /tasks - Listar todas las tareas (incluye assignee)
+GET {{base}}/tasks
+
+### GET /tasks?assigneeId=1 - Filtrar tareas por assignee
+GET {{base}}/tasks?assigneeId=1
+
+### POST /tasks - Crear tarea (title, assigneeId; status por defecto pending)
+POST {{base}}/tasks
+Content-Type: application/json
+
+{
+  "title": "Nueva tarea de prueba",
+  "assigneeId": 1
+}
+
+### PATCH /tasks/:id/status - Actualizar estado de una tarea
+PATCH {{base}}/tasks/1/status
+Content-Type: application/json
+
+{
+  "status": "done"
+}
+
+### PATCH - Estado cancelled
+PATCH {{base}}/tasks/2/status
+Content-Type: application/json
+
+{
+  "status": "cancelled"
+}
+
+### PATCH - Estado pending
+PATCH {{base}}/tasks/1/status
+Content-Type: application/json
+
+{
+  "status": "pending"
+}
+
+### GET raíz (info API)
+GET {{base}}/

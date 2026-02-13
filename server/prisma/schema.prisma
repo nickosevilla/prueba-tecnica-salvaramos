@@ -1,0 +1,31 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+enum TaskStatus {
+  pending
+  done
+  cancelled
+}
+
+model Assignee {
+  id    Int    @id @default(autoincrement())
+  name  String
+  tasks Task[]
+}
+
+model Task {
+  id         Int        @id @default(autoincrement())
+  title      String
+  status     TaskStatus @default(pending)
+  assigneeId Int
+  assignee   Assignee   @relation(fields: [assigneeId], references: [id], onDelete: Cascade)
+}
